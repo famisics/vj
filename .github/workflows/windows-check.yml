@@ -1,0 +1,14 @@
+name: windows-check
+on:
+  push:
+    branches: [windows-check]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked --workspace
+      - run: cargo build --locked -p matcher --examples
+      - run: cargo test --locked --manifest-path spikes/sync-playback/Cargo.toml
